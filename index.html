@@ -25,10 +25,13 @@
   blockquote p + p { margin-top: clamp(14px, 3vh, 34px); }
   .go { display: inline-block; margin-inline: .12em; padding: .08em .55em 0; line-height: 1.95; border-radius: .35em; background: #f7eed8; color: #202124; box-shadow: 0 10px 28px rgb(15 45 110 / .28); font-weight: 700; text-decoration: none; white-space: nowrap; }
   .go { transition: background-color .15s, color .15s; -webkit-tap-highlight-color: transparent; }
-  .go:hover, .go:active, .go:focus-visible { background: #34a853; color: #fff; }
+  .go:hover, .go:active, .go:focus-visible, .more:hover, .more:active, .more:focus-visible { background: #34a853; color: #fff; }
   .source { margin-top: 34px; font-size: 20px; line-height: 1.8; color: #fff; }
-  .more { display: inline-block; margin-top: 12px; padding: 0 12px; font-size: 21px; line-height: 48px; text-underline-offset: .35em; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
+  .more { display: inline-flex; align-items: center; gap: .6em; margin-top: 22px; padding: 0 1.2em; min-height: 54px; font-size: 22px; font-weight: 700; border-radius: 12px; background: #f7eed8; color: #202124; text-decoration: none; box-shadow: 0 8px 22px rgb(15 45 110 / .24); transition: background-color .15s, color .15s; -webkit-tap-highlight-color: transparent; }
   .brand svg g path, .brand svg > path[stroke] { transition: stroke .15s; } .brand:is(:hover, :active, :focus-visible) svg :is(g path, path[stroke]):not(mask path) { stroke: #34a853; }
+  .en { margin-top: clamp(22px, 4vh, 40px); font-weight: 600; font-size: clamp(22px, 2.5vw, 28px); line-height: 1.4; text-wrap: balance; } .en p + p { margin-top: 8px; }
+  .en a { text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+  .source { margin-top: clamp(20px, 3.5vh, 34px); } .source span { display: block; font-size: 19px; font-weight: 600; line-height: 1.5; }  @media (width < 620px) { .source { font-size: 17px; } .source span { font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -39,8 +42,12 @@
     <p>«وأولُ ما يبتدئُ به حفظُ <a class="go" href="/quran/">القرآنِ العزيز</a>»</p>
     <p>«وبعد حفظِ القرآنِ يحفظُ من كلِّ فنٍّ <a class="go" href="/mukhtasarat/">مختصرًا</a>»</p>
   </blockquote>
-  <p class="source">الإمام النووي، المجموع شرح المهذب، ج ١، ص ٣٨</p>
-  <a class="more" href="/aqwal/">اقرأ المزيد</a>
+  <div class="en" lang="en" dir="ltr">
+    <p>“The first thing he begins with is memorizing the noble <a href="/quran/">Qur'an</a>.”</p>
+    <p>“After memorizing the Qur'an, he memorizes a <a href="/mukhtasarat/">short text</a> from every science.”</p>
+  </div>
+  <p class="source">الإمام النووي، المجموع شرح المهذب، ج ١، ص ٣٨<span lang="en" dir="ltr">Imam an-Nawawi, al-Majmūʿ, vol. 1, p. 38</span></p>
+  <a class="more" href="/aqwal/">اقرأ المزيد <span lang="en" dir="ltr">Read more</span></a>
 </main>
 </body>
 </html>
