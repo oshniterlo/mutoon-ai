@@ -31,7 +31,7 @@
   section { padding: 34px 0; border-top: 1px solid var(--rule); } section h2 { font-size: 21px; line-height: 1.7; color: var(--blue); }
   section blockquote { margin-top: 6px; font-size: clamp(21px, 3vw, 25px); line-height: 2; } section .source { margin-top: 8px; font-size: 16px; }
   section .en { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--soft); } .note { font-size: 16px; color: var(--soft); }
-  .brand svg { transition: background-color .15s, box-shadow .15s; border-radius: 3px; } .brand:hover svg, .brand:active svg, .brand:focus-visible svg { background: #188038; box-shadow: 0 0 0 9px #188038; }
+  .brand svg g path, .brand svg > path[stroke] { transition: stroke .15s; } .brand:is(:hover, :active, :focus-visible) svg :is(g path, path[stroke]):not(mask path) { stroke: #6ff29b; }
 </style>
 </head>
 <body>

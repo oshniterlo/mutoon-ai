@@ -28,7 +28,7 @@
   .go:hover, .go:active, .go:focus-visible { background: #188038; color: #fff; }
   .source { margin-top: 34px; font-size: 20px; line-height: 1.8; color: #fff; }
   .more { display: inline-block; margin-top: 12px; padding: 0 12px; font-size: 21px; line-height: 48px; text-underline-offset: .35em; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
-  .brand svg { transition: background-color .15s, box-shadow .15s; border-radius: 3px; } .brand:hover svg, .brand:active svg, .brand:focus-visible svg { background: #188038; box-shadow: 0 0 0 9px #188038; }
+  .brand svg g path, .brand svg > path[stroke] { transition: stroke .15s; } .brand:is(:hover, :active, :focus-visible) svg :is(g path, path[stroke]):not(mask path) { stroke: #6ff29b; }
 </style>
 </head>
 <body>
