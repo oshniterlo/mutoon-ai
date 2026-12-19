@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مختصرات · Mutoon.ai</title>
+<title>مختصرات كل فن · Mutoon.ai</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -16,17 +16,40 @@
   a { color: var(--emerald); }
   a:focus-visible { outline: 2px solid var(--emerald); outline-offset: 5px; border-radius: 4px; }
   [lang=en] { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+  main { margin-top: 0; }
   h1 { font-size: clamp(44px, 8vw, 68px); line-height: 1.5; }
-  .text { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 22px; padding: 22px 4px; border-block: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
-  .text b { display: block; font-size: clamp(25px, 4.4vw, 34px); line-height: 1.7; } .text span { font-size: 18px; color: var(--soft); }
-  .text i { font-style: normal; font-size: 30px; color: var(--emerald); } .text:hover b { color: var(--emerald); }
+  .lead { margin-top: 8px; font-size: clamp(21px, 3vw, 25px); line-height: 1.9; color: var(--soft); } .lead span { display: block; font-size: 17px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 22px; } nav a { font-size: 20px; line-height: 44px; }
+  h2 { margin-top: 72px; font-size: clamp(28px, 4.6vw, 38px); line-height: 1.7; }
+  section { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+  h3 { font-size: 27px; line-height: 1.6; color: var(--emerald); } h4 { font-size: 20px; color: var(--soft); margin-top: 12px; }
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 48px; }
+  ol { list-style: arabic-indic; padding: 0; padding-inline-start: 1.5em; } li { font-size: 22px; line-height: 1.75; padding-block: 5px; } li::marker { color: var(--soft); }
+  li b { font-weight: 400; } li a { font-weight: 700; text-underline-offset: .3em; } li i { font-style: normal; color: var(--soft); } small { font-size: 15px; color: var(--soft); } .now { color: var(--emerald); }
+  .foot { margin-top: 64px; font-size: 18px; } .foot a { color: inherit; }
 </style>
 </head>
 <body>
 <header><a class="brand" href="/" dir="ltr">Mutoon.ai</a></header>
 <main>
   <h1>مختصرات</h1>
-  <a class="text" href="/ajurrumiyyah/"><div><b>المقدمة الآجرومية</b><span>النحو · <span lang="en" dir="ltr">Arabic grammar</span></span></div><i aria-hidden="true">←</i></a>
+  <p class="lead">«وبعد حفظِ <a href="/quran/">القرآنِ</a> يحفظُ من كلِّ فنٍّ مختصرًا، ويبدأُ بالأهمّ» <span>الإمام النووي، المجموع، ج ١، ص ٣٨</span></p>
+  <nav aria-label="العلوم"><a href="#f1">الفقه</a><a href="#f2">النحو</a><a href="#f3">الحديث</a><a href="#f4">أصول الفقه</a><a href="#f5">العقيدة</a><a href="#f6">مصطلح الحديث</a><a href="#f7">الصرف</a><a href="#f8">البلاغة</a><a href="#f9">متن اللغة</a><a href="#f10">أصول التفسير</a><a href="#f11">القواعد الفقهية</a></nav>
+  <h2>«ومن أهمِّها الفقهُ والنحو»</h2>
+  <section id="f1"><h3>الفقه</h3><div class="tracks"><div><h4>الشافعي</h4><ol><li><b>سفينة النجاة</b> <small>نثر</small></li><li><b>متن أبي شجاع</b> <small>نثر ونظم</small></li><li><b>عمدة السالك</b> <small>نثر</small><i> أو </i><b>الزبد</b> <small>نظم</small></li><li><b>منهاج الطالبين للنووي</b> <small>نثر</small></li></ol></div><div><h4>الحنفي</h4><ol><li><b>نور الإيضاح</b> <small>نثر</small></li><li><b>مراقي الفلاح، مع حفظ المختار</b> <small>نثر</small></li><li><b>اللباب، مع حفظ المختار</b> <small>نثر</small></li><li><b>الاختيار</b> <small>نثر</small></li><li><b>الهداية</b> <small>نثر</small></li></ol></div><div><h4>المالكي</h4><ol><li><b>الأخضري</b> <small>نثر ونظم</small></li><li><b>المقدمة العزية</b> <small>نثر</small></li><li><b>الرسالة</b> <small>نثر ونظم</small></li><li><b>مختصر خليل</b> <small>نثر</small></li></ol></div><div><h4>الحنبلي</h4><ol><li><b>آداب المشي إلى الصلاة</b> <small>نثر</small></li><li><b>عمدة الفقه</b> <small>نثر</small></li><li><b>زاد المستقنع</b> <small>نثر</small></li><li><b>منتهى الإرادات</b> <small>نثر</small></li></ol></div></div></section>
+  <section id="f2"><h3>النحو</h3><div class="tracks"><div><ol><li><a href="/ajurrumiyyah/">المقدمة الآجرومية</a> <small>نثر ونظم</small> <small class="now">متاح الآن</small></li><li><b>متممة الآجرومية</b> <small>نثر</small><i> أو </i><b>قطر الندى</b> <small>نثر</small></li><li><b>ملحة الإعراب</b> <small>نظم</small><i> أو </i><b>شذور الذهب</b> <small>نثر</small></li><li><b>ألفية ابن مالك</b> <small>نظم</small></li></ol></div></div></section>
+  <h2>«ثم الحديثُ والأصول»</h2>
+  <section id="f3"><h3>الحديث</h3><div class="tracks"><div><ol><li><b>الأربعون النووية</b> <small>نثر</small></li><li><b>بلوغ المرام</b> <small>نثر</small></li><li><b>الجامع بين الصحيحين</b> <small>نثر</small></li></ol></div></div></section>
+  <section id="f4"><h3>أصول الفقه</h3><div class="tracks"><div><h4>الشافعي</h4><ol><li><b>الورقات</b> <small>نثر ونظم</small></li><li><b>اللمع</b> <small>نثر</small></li><li><b>لب الأصول</b> <small>نثر</small></li><li><b>المنهاج للبيضاوي</b> <small>نثر ونظم</small></li></ol></div><div><h4>الحنفي</h4><ol><li><b>أصول الشاشي</b> <small>نثر</small></li><li><b>مختصر المنار</b> <small>نثر</small></li><li><b>المنار</b> <small>نثر</small></li><li><b>المنار للكواكبي</b> <small>نظم</small></li></ol></div><div><h4>المالكي</h4><ol><li><b>الورقات</b> <small>نثر ونظم</small></li><li><b>المرتقى</b> <small>نظم</small></li><li><b>المراقي</b> <small>نظم</small></li><li><b>تنقيح الفصول للقرافي</b> <small>نثر ونظم</small></li></ol></div><div><h4>الحنبلي</h4><ol><li><b>الورقات</b> <small>نثر ونظم</small></li><li><b>قواعد الأصول ومعاقد الفصول</b> <small>نثر</small></li><li><b>مختصر التحرير</b> <small>نثر ونظم</small></li><li><b>مختصر الروضة للطوفي</b> <small>نثر</small></li></ol></div></div></section>
+  <h2>«ثم الباقي على ما تيسَّر»</h2>
+  <section id="f5"><h3>العقيدة</h3><div class="tracks"><div><ol><li><b>الأصول الثلاثة، ثم نواقض الإسلام، ثم القواعد الأربع</b> <small>نثر</small></li><li><b>كتاب التوحيد</b> <small>نثر</small></li><li><b>العقيدة الواسطية</b> <small>نثر</small></li><li><b>سلم الوصول لحافظ حكمي</b> <small>نظم</small></li><li><b>العقيدة الطحاوية</b> <small>نثر</small></li></ol></div></div></section>
+  <section id="f6"><h3>مصطلح الحديث</h3><div class="tracks"><div><ol><li><b>البيقونية</b> <small>نظم</small></li><li><b>نخبة الفكر</b> <small>نثر ونظم</small></li><li><b>طلعة الأنوار</b> <small>نظم</small></li><li><b>ألفية السيوطي</b> <small>نظم</small></li></ol></div></div></section>
+  <section id="f7"><h3>الصرف</h3><div class="tracks"><div><ol><li><b>متن البناء</b> <small>نثر ونظم</small></li><li><b>المقصود</b> <small>نثر ونظم</small></li><li><b>تصريف العزي</b> <small>نثر ونظم</small></li><li><b>مراح الأرواح</b> <small>نثر ونظم</small></li></ol></div></div></section>
+  <section id="f8"><h3>البلاغة</h3><div class="tracks"><div><ol><li><b>البلاغة الواضحة</b> <small>نثر ونظم</small></li><li><b>مائة المعاني والبيان</b> <small>نثر ونظم</small></li><li><b>التلخيص</b> <small>نثر ونظم</small></li></ol></div></div></section>
+  <section id="f9"><h3>متن اللغة</h3><div class="tracks"><div><ol><li><b>المقصور والممدود لابن مالك</b> <small>نظم</small><i> أو </i><b>مقصورة ابن دريد</b> <small>نظم</small></li><li><b>الموطأ لابن مرحل</b> <small>نظم</small></li><li><b>المثلث لابن مالك</b> <small>نظم</small></li><li><b>كفاية المتحفظ لابن الأجدابي</b> <small>نثر ونظم</small></li></ol></div></div></section>
+  <section id="f10"><h3>أصول التفسير</h3><div class="tracks"><div><ol><li><b>أصول التفسير لابن عثيمين</b> <small>نثر</small></li><li><b>مقدمة في التفسير لابن تيمية</b> <small>نثر ونظم</small></li></ol></div></div></section>
+  <section id="f11"><h3>القواعد الفقهية</h3><div class="tracks"><div><ol><li><b>قواعد السعدي</b> <small>نظم</small></li><li><b>الفضفرية</b> <small>نظم</small></li><li><b>الأهدل</b> <small>نظم</small></li></ol></div></div></section>
+  <p class="lead foot">ترتيب الكتب من موقع <a href="https://sites.google.com/view/manhaj" target="_blank" rel="noopener">كونوا ربانيين</a>.</p>
 </main>
 </body>
 </html>
