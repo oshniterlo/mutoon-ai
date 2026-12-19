@@ -1,644 +1,126 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Mutoon.ai · المقدمة الآجرومية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4285f4">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>المقدمة الآجرومية · Mutoon.ai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #fbf6ea;
-    --paper-edge: #f0e8d4;
-    --ink: #2a2419;
-    --ink-soft: #4a4030;
-    --ink-faint: #8a7d65;
-    --emerald: #2d5a3d;
-    --emerald-deep: #1f3f2a;
-    --emerald-light: #4a7a5c;
-    --gold: #b8893d;
-    --gold-soft: #d4a85a;
-    --crimson: #8b2e2e;
-    --crimson-soft: #c45a5a;
-    --amber: #b87a1a;
-    --amber-soft: #e0a050;
-    --rule: rgba(74, 64, 48, 0.22);
-    --rule-faint: rgba(74, 64, 48, 0.12);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow-x: hidden; }
-
-  body {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    background: #ddd2b8;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    -webkit-tap-highlight-color: transparent;
-    background-image: repeating-linear-gradient(45deg, transparent 0, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
-  }
-
-  .app {
-    max-width: 720px;
-    margin: 0 auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    background: var(--paper);
-    box-shadow: 0 0 0 1px var(--paper-edge), 0 4px 24px rgba(0,0,0,0.08), 0 20px 60px rgba(0,0,0,0.12);
-    position: relative;
-  }
-
-  .app::before {
-    content: '';
-    position: absolute; inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-    opacity: 0.025;
-    z-index: 1;
-  }
-
-  .running-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 32px 8px;
-    direction: rtl;
-    font-family: 'Amiri', serif;
-    font-size: 13px;
-    color: var(--ink-soft);
-    letter-spacing: 0.02em;
-    position: relative; z-index: 2;
-  }
-
-  .running-header::after {
-    content: '';
-    position: absolute;
-    left: 32px; right: 32px; bottom: 0;
-    height: 1px; background: var(--ink-soft);
-    opacity: 0.35;
-  }
-
-  .top-bar {
-    padding: 16px 32px 12px;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 12px;
-    border-bottom: 1px solid var(--rule-faint);
-    direction: ltr;
-    position: relative; z-index: 2;
-  }
-
-  .brand { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 22px; letter-spacing: 0.02em; color: var(--ink); line-height: 1; }
-  .brand .dot { color: var(--emerald); font-style: italic; }
-
-  .brand-tag {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: 12px; color: var(--ink-faint);
-    letter-spacing: 0.06em; text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  .ai-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: var(--emerald-deep);
-    color: var(--paper);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 3px 8px 4px;
-    border-radius: 1px;
-    margin-left: 6px;
-    vertical-align: 2px;
-  }
-
-  .ai-badge .pulse {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--gold-soft);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.4; }
-    50% { opacity: 1; }
-  }
-
-  .ai-badge.offline { background: var(--ink-faint); }
-  .ai-badge.offline .pulse { background: var(--crimson-soft); animation: none; }
-
-  .controls-right { display: flex; gap: 10px; align-items: center; }
-
-  .chapter-select {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--ink);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 14px;
-    padding: 7px 28px 7px 12px;
-    border-radius: 1px;
-    cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%234a4030' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-  }
-
-  .mode-toggle {
-    display: inline-flex;
-    background: transparent;
-    border: 1px solid var(--rule);
-    border-radius: 1px;
-    padding: 2px;
-    font-size: 12px;
-    font-family: 'Cormorant Garamond', serif;
-  }
-
-  .mode-toggle button {
-    background: transparent; border: none;
-    padding: 6px 11px;
-    font-family: inherit; font-size: inherit;
-    color: var(--ink-soft); cursor: pointer;
-    border-radius: 1px; letter-spacing: 0.04em;
-    transition: all 0.2s;
-  }
-
-  .mode-toggle button.active { background: var(--ink); color: var(--paper); }
-
-  .matn-container {
-    flex: 1;
-    padding: 20px 44px 28px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    position: relative; z-index: 2;
-  }
-
-  .chapter-heading {
-    text-align: center;
-    margin: 24px 0 28px;
-    padding-bottom: 16px;
-    position: relative;
-  }
-
-  .chapter-heading::after {
-    content: '';
-    position: absolute; left: 50%; bottom: 0;
-    transform: translateX(-50%);
-    width: 80px; height: 1px;
-    background: var(--gold); opacity: 0.6;
-  }
-
-  .chapter-bab-ar {
-    font-family: 'Amiri', serif;
-    font-size: 28px; font-weight: 700;
-    color: var(--emerald-deep);
-    letter-spacing: 0.01em; line-height: 1.2;
-  }
-
-  .chapter-en {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: 13px;
-    color: var(--ink-faint);
-    direction: ltr;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    margin-top: 8px;
-  }
-
-  .matn-body {
-    font-family: 'Amiri', serif;
-    font-size: 26px; line-height: 2.3;
-    color: var(--ink);
-    direction: rtl;
-  }
-
-  .paragraph {
-    margin-bottom: 14px;
-    text-align: justify;
-    text-justify: inter-word;
-    text-indent: 1.5em;
-    transition: opacity 0.4s ease;
-  }
-
-  .paragraph:first-of-type { text-indent: 0; }
-  .paragraph.is-past { opacity: 0.45; }
-  .paragraph.is-current { position: relative; }
-
-  .paragraph.is-current::before {
-    content: '';
-    position: absolute;
-    right: -22px; top: 12px; bottom: 12px;
-    width: 2px; background: var(--emerald);
-    border-radius: 2px; opacity: 0.6;
-  }
-
-  .token.topic-word { color: var(--emerald-deep); font-weight: 700; }
-
-  .token {
-    display: inline;
-    margin: 0; padding: 0 1px;
-    border-radius: 2px;
-    transition: color 0.3s ease, background-color 0.4s ease;
-    cursor: pointer;
-  }
-
-  .token.expected {
-    background-color: rgba(45, 90, 61, 0.10);
-    box-shadow: inset 0 -2px 0 var(--emerald-light);
-    animation: pulseExpected 1.8s ease-in-out infinite;
-  }
-
-  @keyframes pulseExpected {
-    0%, 100% { background-color: rgba(45, 90, 61, 0.06); }
-    50% { background-color: rgba(45, 90, 61, 0.14); }
-  }
-
-  .token.correct {
-    color: var(--emerald);
-    background-color: rgba(45, 90, 61, 0.07);
-    animation: flashCorrect 0.6s ease-out;
-  }
-
-  .token.correct.topic-word { color: var(--emerald-deep); background-color: rgba(45, 90, 61, 0.10); }
-
-  @keyframes flashCorrect {
-    0% { background-color: rgba(45, 90, 61, 0.32); }
-    100% { background-color: rgba(45, 90, 61, 0.07); }
-  }
-
-  .token.soft-error {
-    color: var(--amber);
-    background-color: rgba(184, 122, 26, 0.09);
-    text-decoration: underline;
-    text-decoration-color: var(--amber-soft);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
-
-  .token.hard-error {
-    color: var(--crimson);
-    background-color: rgba(139, 46, 46, 0.07);
-    text-decoration: underline wavy var(--crimson-soft);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
-
-  .token.skipped {
-    color: var(--crimson-soft);
-    text-decoration: line-through;
-    text-decoration-color: var(--crimson-soft);
-    opacity: 0.7;
-  }
-
-  .section-divider {
-    text-align: center;
-    margin: 32px 0 8px;
-    color: var(--gold);
-    font-size: 18px;
-    direction: ltr;
-  }
-
-  .section-divider span { display: inline-block; margin: 0 0.6em; }
-
-  .footer-bar {
-    border-top: 1px solid var(--rule);
-    padding: 14px 32px 18px;
-    direction: ltr;
-    background: linear-gradient(180deg, transparent 0%, rgba(240,232,212,0.4) 100%);
-    position: relative; z-index: 2;
-  }
-
-  .interim-display {
-    font-family: 'Amiri', serif;
-    font-size: 14px;
-    color: var(--ink-faint);
-    text-align: center;
-    min-height: 18px;
-    margin-bottom: 8px;
-    direction: rtl;
-    letter-spacing: 0.02em;
-    opacity: 0.7;
-    transition: opacity 0.3s;
-    font-style: italic;
-  }
-
-  .interim-display:empty::before { content: '·'; opacity: 0.25; }
-
-  .mic-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
-
-  .mic-btn {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: var(--ink); color: var(--paper);
-    border: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 3px 12px rgba(42,36,25,0.25), inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--gold);
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    flex-shrink: 0;
-  }
-
-  .mic-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .mic-btn:hover:not(:disabled) { transform: translateY(-1px); }
-  .mic-btn:active:not(:disabled) { transform: translateY(1px); }
-
-  .mic-btn.recording {
-    background: var(--crimson);
-    animation: recordPulse 1.6s ease-in-out infinite;
-  }
-
-  @keyframes recordPulse {
-    0%, 100% { box-shadow: 0 3px 12px rgba(139,46,46,0.4), inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--gold), 0 0 0 0 rgba(139,46,46,0.4); }
-    50% { box-shadow: 0 3px 12px rgba(139,46,46,0.4), inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--gold), 0 0 0 12px rgba(139,46,46,0); }
-  }
-
-  .mic-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-  .secondary-btn {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--ink-soft);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 9px 13px;
-    cursor: pointer;
-    border-radius: 1px;
-    transition: all 0.2s;
-  }
-
-  .secondary-btn:hover { background: var(--paper-edge); border-color: var(--ink-faint); }
-
-  .status {
-    text-align: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 13px;
-    color: var(--ink-faint);
-    margin-top: 10px;
-    letter-spacing: 0.04em;
-    min-height: 16px;
-  }
-
-  .colophon {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 32px 14px;
-    border-top: 1px solid var(--rule-faint);
-    background: var(--paper-edge);
-    direction: ltr;
-    position: relative; z-index: 2;
-  }
-
-  .colo-stat { text-align: center; flex: 1; }
-  .colo-stat:not(:last-child) { border-right: 1px dotted var(--rule); }
-
-  .colo-value {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 17px; font-weight: 600;
-    color: var(--ink); line-height: 1;
-  }
-
-  .colo-value .pct { font-size: 12px; opacity: 0.6; }
-
-  .colo-label {
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--ink-faint);
-    margin-top: 4px;
-    font-family: 'Cormorant Garamond', serif;
-  }
-
-  /* Modal styles */
-  .overlay {
-    position: fixed; inset: 0;
-    background: rgba(42,36,25,0.55);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 100; padding: 24px;
-    direction: ltr;
-    backdrop-filter: blur(4px);
-    animation: fadeIn 0.3s;
-  }
-
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .modal {
-    background: var(--paper);
-    border: 1px solid var(--gold);
-    border-radius: 1px;
-    padding: 32px 28px 24px;
-    max-width: 460px; width: 100%;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    position: relative;
-    animation: slideUp 0.4s cubic-bezier(0.16,1,0.3,1);
-    max-height: 90vh; overflow-y: auto;
-  }
-
-  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-  .modal h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500; font-size: 22px;
-    color: var(--ink);
-    margin-bottom: 4px;
-    text-align: center;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .modal .subtitle-ar {
-    font-family: 'Amiri', serif;
-    text-align: center;
-    color: var(--emerald);
-    font-size: 18px;
-    margin-bottom: 18px;
-    direction: rtl;
-  }
-
-  .modal-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 16px 0;
-    padding: 14px 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .modal-stat { text-align: center; }
-  .modal-stat-value { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1; }
-  .modal-stat.green .modal-stat-value { color: var(--emerald); }
-  .modal-stat.amber .modal-stat-value { color: var(--amber); }
-  .modal-stat.crimson .modal-stat-value { color: var(--crimson); }
-  .modal-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-top: 6px; }
-  .modal-acc { text-align: center; font-size: 17px; color: var(--emerald-deep); font-style: italic; margin: 4px 0 4px; }
-  .modal-acc strong { font-style: normal; font-weight: 600; }
-
-  .modal-btn {
-    width: 100%;
-    padding: 11px;
-    background: var(--ink); color: var(--paper);
-    border: none;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 1px;
-    margin-top: 8px;
-  }
-
-  .modal-btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-  .modal-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 22px; color: var(--ink-faint); cursor: pointer; width: 32px; height: 32px; }
-
-  .adab-note {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 12px;
-    color: var(--ink-faint);
-    text-align: center;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px dotted var(--rule);
-    line-height: 1.5;
-  }
-
-  .stumble-list { margin: 12px 0; }
-  .stumble-label { font-family: 'Cormorant Garamond', serif; font-size: 11px; color: var(--ink-faint); text-align: center; letter-spacing: 0.12em; text-transform: uppercase; margin: 16px 0 6px; }
-  .stumble-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dotted var(--rule); direction: rtl; }
-  .stumble-item:last-child { border-bottom: none; }
-  .stumble-word { font-family: 'Amiri', serif; font-size: 22px; color: var(--ink); }
-  .stumble-count { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--crimson); direction: ltr; font-style: italic; }
-
-  .browser-warn {
-    background: rgba(139,46,46,0.06);
-    border-top: 1px solid var(--crimson-soft);
-    border-bottom: 1px solid var(--crimson-soft);
-    padding: 10px 16px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 13px;
-    font-style: italic;
-    color: var(--crimson);
-    direction: ltr;
-    text-align: center;
-    z-index: 2;
-    position: relative;
-    display: flex; justify-content: center; align-items: center;
-  }
-
-  .latency-pill {
-    display: inline-block;
-    background: var(--paper-edge);
-    border: 1px solid var(--rule);
-    color: var(--ink-faint);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    padding: 2px 7px;
-    border-radius: 1px;
-    margin-left: 8px;
-    vertical-align: 2px;
-  }
-
-  @media (max-width: 600px) {
-    body { background: var(--paper); }
-    .app { box-shadow: none; }
-    .running-header { padding: 12px 22px 6px; font-size: 12px; }
-    .running-header::after { left: 22px; right: 22px; }
-    .top-bar { padding: 12px 22px 10px; }
-    .brand { font-size: 19px; }
-    .matn-container { padding: 16px 26px 22px; }
-    .chapter-bab-ar { font-size: 24px; }
-    .matn-body { font-size: 23px; line-height: 2.2; }
-    .paragraph.is-current::before { right: -16px; }
-    .footer-bar { padding: 12px 22px 16px; }
-    .colophon { padding: 8px 22px 12px; }
-    .mic-btn { width: 60px; height: 60px; }
-  }
-
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+/* The Qur'an page's look (Tilawa, MIT): blue around an open book, orange only where a mistake is. */
+:root { --blue: #1967d2; --blue-lit: #4285f4; --blue-deep: #174ea6; --white: #fcfbf7; --heat: #ffa34d; --ink: #14151a; --ink-2: #55565e; --rule: #cfcfca; --hair: rgb(252 251 247 / .2); --pad: clamp(20px, 5vw, 72px); --line: #3f51b5; --page: #f5edd9;
+  --ink-soft: var(--ink-2); --ink-faint: var(--ink-2); --crimson: #a33c00; --sans: "Bricolage Grotesque", system-ui, sans-serif; --ar: Amiri, serif; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--blue-deep); color: var(--white); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; -webkit-tap-highlight-color: transparent; } button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[lang=ar] { font-family: var(--ar); }
+main { min-height: 100svh; background: radial-gradient(130% 900px at 50% 0, var(--blue-lit) 0, var(--blue) 380px, var(--blue-deep) 900px) var(--blue-deep); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 0 var(--pad); }
+.wordmark svg { height: 30px; display: block; } .wordmark svg g path, .wordmark svg > path[stroke] { transition: stroke .15s; } .wordmark:is(:hover, :active, :focus-visible) svg :is(g path, path[stroke]):not(mask path) { stroke: #34a853; }
+nav { display: flex; gap: clamp(14px, 2vw, 24px); font-size: 15px; font-weight: 500; } nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: flex; flex-direction: column; padding: 0 var(--pad) 20px; }
+h1 { font-weight: 650; font-stretch: 90%; letter-spacing: -.02em; font-size: clamp(32px, 9vw, 40px); line-height: 1.06; } h1 span { display: block; color: #c4ceff; }
+.head { padding-block: 6px 18px; } .head p { margin-top: 10px; max-width: 32em; opacity: .9; text-wrap: pretty; } .head [lang] { font-size: 1.15em; line-height: 1; }
+
+.book { position: relative; direction: rtl; color: #211c12; }
+.leaf { position: relative; display: flex; flex-direction: column; background: var(--page); }
+.run { display: flex; justify-content: space-between; color: var(--line); font: 700 13px/1 var(--ar); padding: 0 4px 6px; }
+.frame { flex: 1; min-height: 0; padding: 9px; border: 1.5px solid var(--line); background: radial-gradient(circle, var(--line) 1.6px, transparent 2px) 0 0 / 12px 12px, radial-gradient(circle, #c99a3c 1.2px, transparent 1.6px) 6px 6px / 12px 12px; }
+.text { height: 100%; overflow: hidden; border: 1.5px solid var(--line); background: var(--page); padding: .5em .7em; font-family: var(--ar); line-height: 2.05; }
+.bab { display: block; width: 100%; margin: .2em 0 .5em; padding: .1em .6em 0; border: 1.5px solid var(--line); outline: 1px solid #c99a3c; outline-offset: 2px; background: #efe2c0; color: #27348b; text-align: center; font: 700 1em/1.75 var(--ar); letter-spacing: 0; }
+.num { align-self: center; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 7px; border: 1.5px solid var(--line); outline: 1.5px dotted #c99a3c; outline-offset: 2px; border-radius: 50%; color: #27348b; font: 700 14px/1 var(--ar); }
+.paragraph { transition: opacity .4s; } .paragraph + .paragraph { margin-top: .12em; }
+.token { border-radius: 4px; padding: .05em .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: color .25s, background-color .25s; }
+.topic-word { color: #1746a2; font-weight: 700; }
+.token.expected { background: rgb(66 133 244 / .2); box-shadow: inset 0 -2px 0 var(--blue-lit); }
+.token.correct { color: #137333; }
+.token.soft-error { text-decoration: underline 2px #e8710a; text-underline-offset: .3em; }
+.token.hard-error { background: var(--heat); color: #211c12; }
+.token.skipped { background: rgb(255 163 77 / .35); text-decoration: underline dashed 2px #e8710a; text-underline-offset: .3em; }
+
+.dock { padding-top: 18px; display: grid; gap: 14px; align-content: start; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.primary, .secondary { display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border-radius: 999px; padding-inline: 30px; font-size: 18px; font-weight: 650; white-space: nowrap; transition: transform .15s; flex: 1 0 auto; } :is(.primary, .secondary):active { transform: scale(.98); }
+.primary { background: var(--white); color: var(--blue); box-shadow: 0 14px 32px -14px rgb(4 7 60 / .75); } .primary svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.secondary { border: 1.5px solid rgb(252 251 247 / .6); font-size: 16px; padding-inline: 22px; }
+.stop { display: none; width: 12px; height: 12px; background: currentColor; border-radius: 2px; } .recording .stop { display: block; } .recording svg { display: none; }
+.say { min-height: 24px; font-weight: 500; } .say [lang] { font-size: 20px; line-height: 1; margin-inline-start: 10px; }
+.tally { font-variant-numeric: tabular-nums; } .tally b { font-size: 24px; line-height: 1; }
+.fine { font-size: 13px; opacity: .85; max-width: 36em; }
+.browser-warn { background: var(--heat); color: #14245c; border-radius: 12px; padding: 8px 14px; align-items: center; justify-content: space-between; font-weight: 500; }
+.strip { margin: 0 var(--pad); padding-bottom: 28px; border-top: 1px solid var(--hair); }
+.cell { display: block; width: 100%; text-align: start; padding: 14px 12px; font-size: 15px; } .cell + .cell { border-top: 1px solid var(--hair); } .cell b { display: block; font: 700 21px/1.6 var(--ar); } .cell span { opacity: .9; } button.cell:hover { background: rgb(252 251 247 / .09); } .cell[aria-current] { background: rgb(252 251 247 / .13); }
+
+/* Phone: one page that holds the whole chapter. */
+@media (max-width: 899px) {
+  .book { padding: 12px 10px; background: var(--page); border-radius: 4px; box-shadow: 0 0 0 5px #27348b, 0 22px 44px -18px rgb(0 3 40 / .7); display: flex; flex-direction: column; margin-inline: -6px; }
+  .leaf, .leaf .frame { display: contents; } .leaf .text { height: auto; border-block: 0; border-inline: 1.5px solid var(--line); overflow: visible; font-size: 23px !important; padding: 0 .6em; }
+  .leaf:first-child .text { border-top: 1.5px solid var(--line); padding-top: .55em; } .leaf:last-child .text { border-bottom: 1.5px solid var(--line); padding-bottom: .5em; }
+  .leaf:last-child .run, .num { display: none; }
+  .dock { position: sticky; bottom: 0; z-index: 4; padding-block: 14px; } [data-view="listening"] .dock { margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); background: var(--blue-deep); box-shadow: 0 -12px 24px rgb(0 3 40 / .3); } [data-view="listening"] .head, [data-view="listening"] .fine { display: none; }
+  [data-view="idle"] .dock { position: static; } .secondary { height: 48px; } .stage { padding-top: 6px; }
+}
+@media (width < 620px) { .wordmark svg { height: 22px; } }
+
+/* Computer: the open book beside the words, and across the whole width while reciting. */
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: minmax(330px, .72fr) minmax(0, 1.28fr); grid-template-rows: 1fr auto auto .7fr; column-gap: clamp(24px, 3vw, 56px); height: calc(100svh - 64px - 120px); min-height: clamp(560px, 42vw, 720px); }
+  .head { grid-area: 2 / 1; } h1 { font-size: clamp(38px, 3.7vw, 64px); } .head p { margin-top: 16px; font-size: 17px; }
+  .dock { grid-area: 3 / 1; } .primary, .secondary { flex: none; }
+  .stage { grid-area: 1 / 2 / -1; container-type: size; display: grid; place-items: center; perspective: 2200px; }
+  .book { --pw: min((100cqw - 30px) / 2, (100cqh - 60px) * .74); width: calc(var(--pw) * 2); height: calc(var(--pw) / .74); display: flex; transform: rotateX(5deg); box-shadow: 0 0 0 8px #27348b, 0 0 0 9.5px #121a80, 0 40px 70px -24px rgb(0 3 40 / .75); border-radius: 3px; }
+  .book::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 8px); bottom: -42px; width: 12px; height: 60px; background: #e8710a; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); }
+  .leaf { width: 50%; padding: 14px 16px 10px; }
+  .leaf:first-child { padding-left: 30px; background: linear-gradient(90deg, #cdb98b, #eadfc2 7%, var(--page) 18%, var(--page) 94%, #e9dcbd); }
+  .leaf:last-child { padding-right: 30px; background: linear-gradient(270deg, #cdb98b, #eadfc2 7%, var(--page) 18%, var(--page) 94%, #e9dcbd); }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .cell { padding: 14px 18px; } .cell + .cell { border-top: 0; border-inline-start: 1px solid var(--hair); }
+  [data-view="listening"] .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - 64px); min-height: 520px; } [data-view="listening"] .head, [data-view="listening"] .fine { display: none; } [data-view="listening"] .stage { grid-area: 1 / 1; }
+  [data-view="listening"] .dock { grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; } [data-view="listening"] .say { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(10 24 70 / .6); }
+.modal { position: relative; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; padding: 32px 28px 24px; border-radius: 20px; background: var(--white); color: var(--ink); box-shadow: 0 30px 70px rgb(0 3 40 / .4); }
+.modal h2 { font-size: 26px; font-weight: 650; line-height: 1.15; letter-spacing: -.02em; padding-inline-end: 28px; } .subtitle-ar { font: 400 20px/1.8 var(--ar); color: var(--blue); }
+.modal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; padding: 14px 0; border-block: 1px solid var(--rule); } .modal-stat-value { font-size: 32px; font-weight: 700; line-height: 1; } .modal-stat-label { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.stumble-label { margin-top: 16px; font-weight: 650; } .stumble-item { display: flex; justify-content: space-between; align-items: center; direction: rtl; border-bottom: 1px solid var(--rule); } .stumble-word { font: 400 24px/2 var(--ar); } .stumble-count { direction: ltr; font-size: 14px; color: var(--ink-2); }
+.modal-btn { width: 100%; height: 50px; margin-top: 10px; border-radius: 999px; background: var(--blue); color: var(--white); font-weight: 650; } .modal-btn.outline { background: none; color: var(--ink); border: 1.5px solid var(--rule); }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; font-size: 26px; line-height: 1; color: var(--ink-2); } .adab-note { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
 </style>
 </head>
-<body>
-
-<div class="app">
-
-  <div class="running-header">
-    <span class="page-num" id="pageNum">٣</span>
-    <span class="book-name">المُقَدِّمَةُ الآجُرُّومِيَّةُ</span>
-  </div>
-
-  <div class="top-bar">
-    <div>
-      <div class="brand">
-        Mutoon<span class="dot">.</span>ai
-        <span class="ai-badge" id="aiBadge"><span class="pulse"></span><span id="aiBadgeText">Connecting</span></span>
+<body data-view="idle">
+<main>
+  <header class="top">
+    <a class="wordmark" href="/" aria-label="Mutoon.ai home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="66 -642 3836.2 716.8" aria-hidden="true"><path fill="#fff" d="M66 0V-336V-525H181V-368H200Q214 -426 237 -463.5Q260 -501 292.5 -520Q325 -539 369 -539Q416 -539 447 -518Q478 -497 495 -459.5Q512 -422 517 -368H533Q548 -427 573.5 -465Q599 -503 634.5 -521Q670 -539 713 -539Q756 -539 788.5 -522Q821 -505 843 -471.5Q865 -438 876 -387.5Q887 -337 887 -271V0H743V-253Q743 -307 734 -343.5Q725 -380 706 -398Q687 -416 657 -416Q624 -416 600 -393.5Q576 -371 562 -332Q548 -293 547 -243V0H406V-249Q406 -305 396 -341.5Q386 -378 367 -397Q348 -416 319 -416Q285 -416 261 -393.5Q237 -371 224 -331Q211 -291 210 -242V0ZM1155 14Q1063 14 1016.5 -48.5Q970 -111 970 -239V-525H1114V-257Q1114 -180 1137 -142.5Q1160 -105 1207 -105Q1235 -105 1256 -119Q1277 -133 1292 -158Q1307 -183 1314.5 -217Q1322 -251 1323 -290V-525H1467V-214V0H1351L1350 -164H1332Q1317 -102 1294.5 -62.5Q1272 -23 1237.5 -4.5Q1203 14 1155 14ZM1759 12Q1671 12 1629.5 -34.5Q1588 -81 1588 -183V-412H1512L1514 -525H1567Q1598 -525 1613 -534Q1628 -543 1631 -567L1644 -642H1726V-525H1859V-408H1726V-189Q1726 -153 1743 -137Q1760 -121 1795 -121Q1814 -121 1831.5 -125Q1849 -129 1862 -138V-4Q1831 6 1805 9Q1779 12 1759 12ZM3395.2 0V-318V-525H3513.2L3512.2 -368H3532.2Q3545.2 -425 3569.2 -463Q3593.2 -501 3629.7 -520Q3666.2 -539 3716.2 -539Q3807.2 -539 3854.7 -475Q3902.2 -411 3902.2 -274V0H3757.2V-258Q3757.2 -342 3732.7 -380.5Q3708.2 -419 3661.2 -419Q3621.2 -419 3594.2 -394Q3567.2 -369 3553.7 -328.5Q3540.2 -288 3539.2 -238V0Z"/><mask id="mutoon-w" maskUnits="userSpaceOnUse" x="236.2" y="-2637.7" width="4750.5" height="4750.5"><path fill="#fff" d="M236.2 -2637.7h4750.5v4750.5h-4750.5z"/><path stroke="#000" stroke-width="212.9" d="M2524.6 -157.9L2698.3 -367.1"/></mask><g mask="url(#mutoon-w)"><path fill="none" stroke-width="146.8" stroke-linejoin="round" stroke="#fff" d="M2611.4 -262.5L2471.3 -431.1A263.9 263.9 0 1 0 2471.3 -93.9"/><path fill="none" stroke-width="146.8" stroke-linejoin="round" stroke="#fbbc05" d="M2611.4 -262.5L2751.5 -93.9A263.9 263.9 0 1 0 2751.5 -431.1"/></g><path fill="none" stroke-width="146.8" stroke-linejoin="round" stroke="#fbbc05" d="M2471.3 -93.9L2751.5 -431.1A263.9 263.9 0 1 1 2751.5 -93.9"/></svg></a>
+    <nav aria-label="Main"><a href="/mukhtasarat/">All texts</a><a href="/quran/">Qur'an</a></nav>
+  </header>
+  <div class="hero">
+    <div class="head">
+      <h1>Al-Ājurrūmiyyah <span>by heart.</span></h1>
+      <p>The classic first text in Arabic grammar, <span lang="ar">المقدمة الآجرومية</span>. Recite a chapter, and each word is checked as you say it.</p>
+    </div>
+    <section class="stage" aria-label="The text"><div class="book" id="matnBody" lang="ar" dir="rtl"></div></section>
+    <div class="dock">
+      <div id="browserWarn" class="browser-warn" style="display:none"></div>
+      <p class="say"><span id="status" role="status"></span><span id="interimDisplay" lang="ar" dir="rtl"></span></p>
+      <p class="tally" id="tally" hidden></p>
+      <div class="row">
+        <button id="micBtn" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg><i class="stop"></i><span id="micLabel">Start reciting</span></button>
+        <button id="finishBtn" class="secondary" hidden>Finish</button>
+        <button id="resetBtn" class="secondary" hidden>Start over</button>
       </div>
-      <div class="brand-tag">Streaming CTC · Word-by-word</div>
-    </div>
-    <div class="controls-right">
-      <select id="chapterSelect" class="chapter-select"></select>
-      <div class="mode-toggle">
-        <button data-mode="sakin" class="active">Sākin</button>
-        <button data-mode="irab">I'rāb</button>
-      </div>
+      <p class="fine">Your browser turns your voice into text to check it, and may send it to Google or Apple to do that.</p>
     </div>
   </div>
-
-  <div id="browserWarn" class="browser-warn" style="display:none;"></div>
-
-  <div class="matn-container" id="matnContainer">
-    <div class="chapter-heading">
-      <div class="chapter-bab-ar" id="chapterBab"></div>
-      <div class="chapter-en" id="chapterEn"></div>
-    </div>
-    <div class="matn-body" id="matnBody"></div>
-    <div class="section-divider"><span>❖</span><span>❖</span><span>❖</span></div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="interim-display" id="interimDisplay"></div>
-    <div class="mic-row">
-      <button id="resetBtn" class="secondary-btn">Reset</button>
-      <button id="micBtn" class="mic-btn" aria-label="Start recitation" disabled>
-        <svg class="mic-icon" viewBox="0 0 24 24">
-          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-          <line x1="12" y1="19" x2="12" y2="22"/>
-          <line x1="8" y1="22" x2="16" y2="22"/>
-        </svg>
-      </button>
-      <button id="finishBtn" class="secondary-btn">Finish</button>
-    </div>
-    <div class="status" id="status">Connecting to AI server…</div>
-  </div>
-
-  <div class="colophon">
-    <div class="colo-stat">
-      <div class="colo-value" id="statCorrect">0</div>
-      <div class="colo-label">Correct</div>
-    </div>
-    <div class="colo-stat">
-      <div class="colo-value" id="statErrors">0</div>
-      <div class="colo-label">Errors</div>
-    </div>
-    <div class="colo-stat">
-      <div class="colo-value" id="statAccuracy">0<span class="pct">%</span></div>
-      <div class="colo-label">Accuracy</div>
-    </div>
-    <div class="colo-stat">
-      <div class="colo-value" id="statSessions">0</div>
-      <div class="colo-label">Sessions</div>
-    </div>
-  </div>
-
-</div>
-
+  <div class="strip" id="strip"></div>
+</main>
 <script>
 // ============================================================================
 // MATN: Al-Ājurrūmiyyah
@@ -754,7 +236,6 @@ function tokenizeChapter(chapter) {
 
 const state = {
   chapterIdx: 0,
-  mode: 'sakin',
   paragraphs: [],
   currentPara: 0,
   currentToken: 0,
@@ -775,24 +256,15 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  chapterSelect: $('chapterSelect'),
-  chapterBab: $('chapterBab'),
-  chapterEn: $('chapterEn'),
-  pageNum: $('pageNum'),
   matnBody: $('matnBody'),
-  matnContainer: $('matnContainer'),
   micBtn: $('micBtn'),
   resetBtn: $('resetBtn'),
   finishBtn: $('finishBtn'),
   status: $('status'),
   interim: $('interimDisplay'),
-  statCorrect: $('statCorrect'),
-  statErrors: $('statErrors'),
-  statAccuracy: $('statAccuracy'),
-  statSessions: $('statSessions'),
+  tally: $('tally'),
+  strip: $('strip'),
   browserWarn: $('browserWarn'),
-  aiBadge: $('aiBadge'),
-  aiBadgeText: $('aiBadgeText'),
 };
 
 // ============================================================================
@@ -801,9 +273,7 @@ const els = {
 
 function renderChapter() {
   const ch = MATN.chapters[state.chapterIdx];
-  els.chapterBab.textContent = ch.titleAr;
-  els.chapterEn.textContent = ch.titleEn;
-  els.pageNum.textContent = toArabicNum(ch.page);
+  els.strip.querySelectorAll('button').forEach((b, i) => b.toggleAttribute('aria-current', i === state.chapterIdx));
   state.paragraphs = tokenizeChapter(ch);
   state.currentPara = 0;
   state.currentToken = 0;
@@ -811,20 +281,51 @@ function renderChapter() {
   updateExpected();
 }
 
+// A chapter fills one opening: its first half on the right page, the rest on the left.
+function splitAt(paragraphs) {
+  const len = paragraphs.map(p => p.reduce((n, t) => n + t.base.length + 1, 0));
+  const total = len.reduce((a, b) => a + b, 0);
+  let best = 1, gap = Infinity, sum = 0;
+  for (let i = 1; i < len.length; i++) {
+    sum += len[i - 1];
+    const d = Math.abs(total - 2 * sum - 30); // the heading takes about 30 letters' room
+    if (d < gap) { gap = d; best = i; }
+  }
+  return best;
+}
+
 function renderMatn() {
+  const ch = MATN.chapters[state.chapterIdx];
   const html = state.paragraphs.map((tokens, pIdx) => {
-    const cls = ['paragraph'];
-    if (pIdx < state.currentPara) cls.push('is-past');
-    if (pIdx === state.currentPara) cls.push('is-current');
     const tokensHtml = tokens.map((t) => {
       const tclass = ['token'];
       if (t.state && t.state !== 'pending') tclass.push(t.state);
       if (t.isTopic) tclass.push('topic-word');
       return `<span class="${tclass.join(' ')}" data-p="${t.paraIdx}" data-t="${t.tokenIdx}">${t.surface}</span>`;
     }).join(' ');
-    return `<p class="${cls.join(' ')}">${tokensHtml}</p>`;
-  }).join('');
-  els.matnBody.innerHTML = html;
+    return `<p class="paragraph">${tokensHtml}</p>`;
+  });
+  const k = splitAt(state.paragraphs);
+  const leaf = (body, n) => `<div class="leaf"><div class="run"><span>${ch.titleAr}</span><span>${MATN.bookTitle}</span></div><div class="frame"><div class="text">${body}</div></div><span class="num">${toArabicNum(n)}</span></div>`;
+  els.matnBody.innerHTML = leaf(`<h2 class="bab">${ch.titleAr}</h2>${html.slice(0, k).join('')}`, ch.page) + leaf(html.slice(k).join(''), ch.page + 1);
+  fit();
+}
+
+// The largest size at which both pages hold their text.
+function fit() {
+  if (!matchMedia('(min-width: 900px)').matches) return;
+  const boxes = [...els.matnBody.querySelectorAll('.text')];
+  for (let size = 40; size >= 12; size -= .5) {
+    boxes.forEach(b => { b.style.fontSize = size + 'px'; });
+    if (boxes.every(b => b.scrollHeight <= b.clientHeight)) break;
+  }
+}
+
+function listening(on) {
+  document.body.dataset.view = on ? 'listening' : 'idle';
+  els.micBtn.classList.toggle('recording', on);
+  $('micLabel').textContent = on ? 'Stop' : state.currentPara || state.currentToken ? 'Carry on' : 'Start reciting';
+  fit();
 }
 
 function updateExpected() {
@@ -839,8 +340,7 @@ function updateExpected() {
   if (el) {
     el.classList.add('expected');
     const rect = el.getBoundingClientRect();
-    const cont = els.matnContainer.getBoundingClientRect();
-    if (rect.top < cont.top + 80 || rect.bottom > cont.bottom - 60) {
+    if (state.isRecording && (rect.top < 80 || rect.bottom > innerHeight - 240)) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
@@ -860,13 +360,11 @@ function setTokenState(paraIdx, tokenIdx, newState) {
 }
 
 function updateStats() {
-  els.statCorrect.textContent = state.stats.correct;
   const errors = state.stats.soft + state.stats.hard + state.stats.skipped;
-  els.statErrors.textContent = errors;
   const total = state.stats.correct + errors;
-  const acc = total === 0 ? 0 : Math.round((state.stats.correct / total) * 100);
-  els.statAccuracy.innerHTML = `${acc}<span class="pct">%</span>`;
-  els.statSessions.textContent = state.sessionsCompleted;
+  els.tally.hidden = total === 0;
+  els.resetBtn.hidden = els.finishBtn.hidden = total === 0;
+  els.tally.innerHTML = `<b>${state.stats.correct}</b> right, <b>${errors}</b> ${errors === 1 ? 'mistake' : 'mistakes'}`;
 }
 
 // ============================================================================
@@ -954,23 +452,15 @@ function bumpStumble(word) { state.stumbles.set(word, (state.stumbles.get(word) 
 // WEBSOCKET TO AI BACKEND
 // ============================================================================
 
-function setBadge(text, online) {
-  els.aiBadgeText.textContent = text;
-  if (online) els.aiBadge.classList.remove('offline');
-  else els.aiBadge.classList.add('offline');
-}
-
 function connectWS() {
-  // Skip the AI server attempt entirely if we're opened as a file:// URL — the
-  // server can't possibly be running and trying makes a noisy WS error in the console.
-  if (location.protocol === 'file:') {
+  // The AI server only ever runs on this computer, so a page opened from anywhere else skips it.
+  if (!['localhost', '127.0.0.1'].includes(location.hostname)) {
     fallbackToBrowserMode('No AI server (running as a local file)');
     return;
   }
 
   const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
   const wsUrl = `${wsProto}://${location.host}/ws/recite`;
-  setBadge('Connecting…', false);
   els.status.textContent = 'Looking for AI server…';
 
   let settled = false;
@@ -996,7 +486,6 @@ function connectWS() {
     clearTimeout(fallbackTimer);
     state.wsConnected = true;
     state.useBrowserFallback = false;
-    setBadge('Loading model…', true);
     els.status.textContent = 'Connected · waiting for AI model…';
   };
 
@@ -1008,9 +497,7 @@ function connectWS() {
     if (msg.type === 'info') {
       if (msg.msg === 'ready') {
         state.modelReady = true;
-        const modelLabel = msg.model || 'ctc';
-        setBadge(`AI · ${modelLabel.split('/').pop()}`, true);
-        els.status.textContent = 'Ready · tap to begin recitation';
+        els.status.textContent = '';
         els.micBtn.disabled = false;
       } else {
         els.status.textContent = msg.msg;
@@ -1051,7 +538,6 @@ function connectWS() {
     if (state.useBrowserFallback) return;
     state.wsConnected = false;
     state.modelReady = false;
-    setBadge('Offline', false);
     els.status.textContent = 'Disconnected. Reconnecting…';
     els.micBtn.disabled = true;
     if (state.isRecording) stopRecording();
@@ -1081,17 +567,14 @@ function fallbackToBrowserMode(reason) {
   }
 
   if (!getSR()) {
-    setBadge('No speech engine', false);
-    els.status.textContent = 'Speech recognition unavailable. Use Chrome or Safari, or run the AI server.';
+    els.status.textContent = 'Open this page in Chrome or Safari to recite.';
     els.micBtn.disabled = true;
-    showBrowserWarning("This browser doesn't support speech recognition. Try Chrome or Safari, or run the included Python AI server for offline recognition.");
+    showBrowserWarning("This browser doesn't support speech recognition. Try Chrome or Safari.");
     return;
   }
 
   state.modelReady = true; // good enough to enable the mic
-  setBadge('Browser mode', true);
-  els.aiBadge.classList.add('offline'); // amber pulse to distinguish from real AI
-  els.status.textContent = `${reason} · using browser speech recognition · tap to begin`;
+  els.status.textContent = '';
   els.micBtn.disabled = false;
 }
 
@@ -1104,7 +587,7 @@ function showDiagnostic(title, details, actionLabel, actionFn) {
     <div class="modal" style="max-width:520px;">
       <button class="modal-close" aria-label="Close">×</button>
       <h2 style="color:var(--crimson);">${title}</h2>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--ink-soft);line-height:1.6;margin:18px 0;text-align:left;direction:ltr;">${details}</div>
+      <div style="font-size:14px;color:var(--ink-soft);line-height:1.6;margin:18px 0;text-align:left;direction:ltr;">${details}</div>
       ${actionLabel ? `<button class="modal-btn" id="diagAction">${actionLabel}</button>` : ''}
       <button class="modal-btn outline" id="diagClose">Dismiss</button>
     </div>`;
@@ -1261,8 +744,8 @@ async function startBrowserRecording() {
 
   state.browserRec.onstart = () => {
     state.isRecording = true;
-    els.micBtn.classList.add('recording');
-    els.status.textContent = 'Listening · ابدأ التلاوة';
+    listening(true);
+    els.status.textContent = 'Listening. Begin reciting.';
     if (els.browserWarn) els.browserWarn.style.display = 'none';
   };
 
@@ -1311,7 +794,7 @@ async function startBrowserRecording() {
       return;
     }
     if (e === 'network') {
-      els.status.textContent = 'Network needed · check connection';
+      els.status.textContent = 'No connection. Check your internet.';
       return;
     }
     if (e === 'language-not-supported') {
@@ -1333,12 +816,12 @@ async function startBrowserRecording() {
         try { state.browserRec.start(); }
         catch (e) {
           state.isRecording = false;
-          els.micBtn.classList.remove('recording');
+          listening(false);
           els.status.textContent = 'Tap to resume';
         }
       }, 150);
     } else {
-      els.micBtn.classList.remove('recording');
+      listening(false);
     }
   };
 
@@ -1347,15 +830,15 @@ async function startBrowserRecording() {
   } catch (e) {
     // start() throws if it's already running. Reset state to allow retry.
     state.isRecording = false;
-    els.micBtn.classList.remove('recording');
+    listening(false);
     els.status.textContent = 'Tap to try again';
   }
 }
 
 function stopBrowserRecording() {
   state.isRecording = false;
-  els.micBtn.classList.remove('recording');
-  els.status.textContent = 'Paused · tap to resume';
+  listening(false);
+  els.status.textContent = 'Paused.';
   els.interim.textContent = '';
   if (state.browserRec) {
     try { state.browserRec.stop(); } catch (e) {}
@@ -1477,8 +960,8 @@ async function startRecording() {
   // Don't connect to destination — we're not playing it back
 
   state.isRecording = true;
-  els.micBtn.classList.add('recording');
-  els.status.textContent = 'Listening · ابدأ التلاوة';
+  listening(true);
+  els.status.textContent = 'Listening. Begin reciting.';
   if (els.browserWarn) els.browserWarn.style.display = 'none';
 }
 
@@ -1487,12 +970,12 @@ function stopRecording() {
     return stopBrowserRecording();
   }
   state.isRecording = false;
-  els.micBtn.classList.remove('recording');
+  listening(false);
   if (state.ws && state.ws.readyState === WebSocket.OPEN) {
     state.ws.send(JSON.stringify({ type: 'stop' }));
   }
   cleanupAudio();
-  els.status.textContent = 'Paused · tap to resume';
+  els.status.textContent = 'Paused.';
   els.interim.textContent = '';
 }
 
@@ -1541,7 +1024,8 @@ function resetSession() {
   state.stumbles = new Map();
   renderChapter();
   updateStats();
-  els.status.textContent = state.modelReady ? 'Ready · tap to begin recitation' : 'Waiting for AI model…';
+  listening(false);
+  els.status.textContent = state.modelReady ? '' : '';
   els.interim.textContent = '';
 }
 
@@ -1557,7 +1041,7 @@ function showSummary() {
   const stumbleArr = [...state.stumbles.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
 
   const stumbleHTML = stumbleArr.length === 0
-    ? '<p style="text-align:center;font-style:italic;color:var(--ink-faint);font-size:13px;margin-top:12px;">No major stumbles. Mā shā Allāh.</p>'
+    ? '<p style="color:var(--ink-faint);font-size:13px;margin-top:12px;">No major stumbles. Mā shā Allāh.</p>'
     : `<div class="stumble-label">Words to revise</div>
        <div class="stumble-list">${stumbleArr.map(([w, c]) => `
          <div class="stumble-item">
@@ -1566,7 +1050,7 @@ function showSummary() {
          </div>`).join('')}</div>`;
 
   const latencyHTML = state.lastLatencyMs
-    ? `<div style="text-align:center;font-size:11px;color:var(--ink-faint);font-family:'Cormorant Garamond',serif;letter-spacing:0.08em;margin-top:8px;">AI latency · ${state.lastLatencyMs}ms</div>`
+    ? `<div style="text-align:center;font-size:11px;color:var(--ink-faint);letter-spacing:0.08em;margin-top:8px;">AI latency · ${state.lastLatencyMs}ms</div>`
     : '';
 
   const overlay = document.createElement('div');
@@ -1574,18 +1058,18 @@ function showSummary() {
   overlay.innerHTML = `
     <div class="modal">
       <button class="modal-close" aria-label="Close">×</button>
-      <h2>Session Complete</h2>
+      <h2>Chapter finished</h2>
       <div class="subtitle-ar">تَمَّ الْفَصْل</div>
       <div class="modal-stats">
-        <div class="modal-stat green"><div class="modal-stat-value">${state.stats.correct}</div><div class="modal-stat-label">Correct</div></div>
-        <div class="modal-stat amber"><div class="modal-stat-value">${state.stats.soft}</div><div class="modal-stat-label">Soft</div></div>
-        <div class="modal-stat crimson"><div class="modal-stat-value">${state.stats.hard + state.stats.skipped}</div><div class="modal-stat-label">Hard</div></div>
+        <div class="modal-stat green"><div class="modal-stat-value">${state.stats.correct}</div><div class="modal-stat-label">Right</div></div>
+        <div class="modal-stat amber"><div class="modal-stat-value">${state.stats.soft}</div><div class="modal-stat-label">Nearly right</div></div>
+        <div class="modal-stat crimson"><div class="modal-stat-value">${state.stats.hard + state.stats.skipped}</div><div class="modal-stat-label">Wrong or skipped</div></div>
       </div>
       <div class="modal-acc">Accuracy: <strong>${acc}%</strong></div>
       ${latencyHTML}
       ${stumbleHTML}
-      <button class="modal-btn" id="againBtn">Recite Again</button>
-      <button class="modal-btn outline" id="nextBtn">Next Chapter</button>
+      <button class="modal-btn" id="againBtn">Recite it again</button>
+      ${state.chapterIdx < MATN.chapters.length - 1 ? '<button class="modal-btn outline" id="nextBtn">Next chapter</button>' : ''}
       <div class="adab-note">This is a memorization aid. Seek <em>ijāzah</em> from a qualified shaykh for any matn you intend to teach or transmit.</div>
     </div>`;
   document.body.appendChild(overlay);
@@ -1593,11 +1077,10 @@ function showSummary() {
   const close = () => overlay.remove();
   overlay.querySelector('.modal-close').onclick = close;
   overlay.querySelector('#againBtn').onclick = () => { close(); resetSession(); };
-  overlay.querySelector('#nextBtn').onclick = () => {
+  if (overlay.querySelector('#nextBtn')) overlay.querySelector('#nextBtn').onclick = () => {
     close();
     if (state.chapterIdx < MATN.chapters.length - 1) {
       state.chapterIdx++;
-      els.chapterSelect.value = state.chapterIdx;
     }
     resetSession();
   };
@@ -1622,19 +1105,15 @@ function showBrowserWarning(msg) {
 }
 
 function init() {
-  els.chapterSelect.innerHTML = MATN.chapters.map((c, i) => `<option value="${i}">${c.titleEn}</option>`).join('');
-  els.chapterSelect.addEventListener('change', (e) => {
-    state.chapterIdx = parseInt(e.target.value, 10);
+  els.strip.innerHTML = MATN.chapters.map(c => `<button class="cell"><b lang="ar" dir="rtl">${c.titleAr}</b><span>${c.titleEn}</span></button>`).join('') +
+    '<div class="cell"><b lang="ar" dir="rtl">بقية الأبواب</b><span>The other chapters aren\'t here yet.</span></div>';
+  els.strip.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+    state.chapterIdx = i;
     resetSession();
-  });
-
-  document.querySelectorAll('.mode-toggle button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-toggle button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.mode = btn.dataset.mode;
-    });
-  });
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  addEventListener('resize', fit);
+  document.fonts.ready.then(fit);
 
   els.micBtn.addEventListener('click', onMicTap);
   els.resetBtn.addEventListener('click', resetSession);
@@ -1662,6 +1141,5 @@ function init() {
 
 document.addEventListener('DOMContentLoaded', init);
 </script>
-
 </body>
 </html>
