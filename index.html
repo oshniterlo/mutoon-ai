@@ -2,54 +2,41 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#1b29e0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mutoon.ai · متون</title>
 <meta name="description" content="Memorize the Qur'an, then a short text from every science.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #fbf6ea; --ink: #2a2419; --soft: #5c503c; --emerald: #2d5a3d; --rule: rgba(74, 64, 48, .25); }
+  :root { --paper: #f7eed8; --ink: #211d16; --soft: #5f523b; --blue: #1b29e0; --gold: #e3b04b; --rule: rgba(95, 82, 59, .3); --cobalt: radial-gradient(120% 140% at 50% 0, #2536f5, #1b29e0 55%, #0f1899); }
   * { box-sizing: border-box; margin: 0; }
-  body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--paper); color: var(--ink); font-family: Amiri, serif; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--cobalt) fixed #1b29e0; color: var(--paper); font-family: Amiri, serif; -webkit-font-smoothing: antialiased; }
   header { padding: 22px clamp(22px, 6vw, 72px); }
-  .brand { font: 600 24px "Cormorant Garamond", Georgia, serif; color: inherit; text-decoration: none; }
+  .brand { font: 700 22px "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.03em; color: inherit; text-decoration: none; }
   main { width: min(100%, 860px); margin: auto; padding: 24px clamp(22px, 6vw, 48px) 72px; }
-  a { color: var(--emerald); }
-  a:focus-visible { outline: 2px solid var(--emerald); outline-offset: 5px; border-radius: 4px; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; border-radius: 4px; }
   [lang=en] { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
-  main { margin-top: 0; }
-  blockquote { margin: 0; }
-  .first p { font-size: clamp(27px, 4.4vw, 40px); line-height: 2; } .first p + p { margin-top: 14px; }
-  .first a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .32em; }
-  .first a:hover { color: var(--paper); background: var(--emerald); text-decoration: none; border-radius: 6px; box-shadow: 0 0 0 6px var(--emerald); }
-  .source { margin-top: 18px; font-size: 18px; line-height: 1.8; color: var(--soft); } .source a { color: inherit; }
-  .lead { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: clamp(19px, 2.4vw, 22px); line-height: 1.5; color: var(--soft); } .lead p + p { margin-top: 14px; }
-  .others { margin-top: 84px; }
-  section { padding: 34px 0; border-top: 1px solid var(--rule); } section h2 { font-size: 21px; line-height: 1.7; color: var(--emerald); }
-  section blockquote { margin-top: 6px; font-size: clamp(21px, 3vw, 25px); line-height: 2; } section .source { margin-top: 8px; font-size: 16px; }
-  section .en { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--soft); } .note { font-size: 16px; color: var(--soft); }
+  main { width: min(100%, 1000px); text-align: center; }
+  blockquote { margin: 0; } blockquote p { font-size: clamp(30px, 4.7vw, 49px); line-height: 2.5; text-wrap: balance; }
+  blockquote p + p { margin-top: clamp(14px, 3vh, 34px); }
+  .go { display: inline-block; margin-inline: .12em; padding: .08em .55em 0; line-height: 1.95; border-radius: .35em; background: var(--paper); color: var(--blue); box-shadow: inset 0 0 0 2px var(--gold), 0 10px 28px rgb(8 12 90 / .35); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .go:hover { background: #fffaf0; }
+  .source { margin-top: 34px; font-size: 18px; line-height: 1.8; color: rgb(247 238 216 / .85); }
+  .more { display: inline-block; margin-top: 12px; padding: 0 12px; font-size: 21px; line-height: 48px; text-underline-offset: .35em; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
 </style>
 </head>
 <body>
-<header><a class="brand" href="/" dir="ltr">Mutoon.ai</a></header>
+<header><a class="brand" href="/" dir="ltr">mutoon.ai</a></header>
 <main>
-  <!-- Every Arabic quote here was checked word for word against a digital copy of its book (2026-12-19). […] marks a cut. -->
-  <blockquote class="first" cite="https://shamela.ws/book/2186/37">
-    <p>«وأولُ ما يبتدئُ به حفظُ <a href="/quran/">القرآنِ العزيز</a>، فهو أهمُّ العلوم، وكان السلفُ لا يعلِّمون الحديثَ والفقهَ إلا لمن حفظ القرآن، وإذا حفظه فليحذر من الاشتغالِ عنه بالحديثِ والفقهِ وغيرِهما اشتغالًا يؤدي إلى نسيانِ شيءٍ منه أو تعريضِه للنسيان.</p>
-    <p>وبعد حفظِ القرآنِ يحفظُ من كلِّ فنٍّ <a href="/mukhtasarat/">مختصرًا</a>، ويبدأُ بالأهمّ، ومن أهمِّها الفقهُ والنحو، ثم الحديثُ والأصول، ثم الباقي على ما تيسَّر»</p>
+  <!-- Two lines from al-Majmu', 1:38 (al-Muniriyya), https://shamela.ws/book/2186/37. The whole passage is at /aqwal/. -->
+  <blockquote cite="https://shamela.ws/book/2186/37">
+    <p>«وأولُ ما يبتدئُ به حفظُ <a class="go" href="/quran/">القرآنِ العزيز</a>»</p>
+    <p>«وبعد حفظِ القرآنِ يحفظُ من كلِّ فنٍّ <a class="go" href="/mukhtasarat/">مختصرًا</a>»</p>
   </blockquote>
-  <p class="source">الإمام النووي (ت ٦٧٦هـ)، <a href="https://shamela.ws/book/2186/37" target="_blank" rel="noopener">المجموع شرح المهذب، ج ١، ص ٣٨</a>، ط. المنيرية</p>
-  <div class="en lead" lang="en" dir="ltr">
-    <p>“The first thing he begins with is memorizing the noble <a href="/quran/">Qur'an</a>, for it is the most important of the sciences. The Salaf would not teach hadith and fiqh except to one who had memorized the Qur'an. Once he has memorized it, let him beware of being so occupied with hadith, fiqh and other subjects that he forgets any of it or puts it at risk of being forgotten.</p>
-    <p>After memorizing the Qur'an, he memorizes a <a href="/mukhtasarat/">short text</a> from every science, beginning with the most important. Among the most important are fiqh and grammar, then hadith and uṣūl, then the rest as he is able.”</p>
-  </div>
-  <div class="others">
-  <section><h2>الأوزاعي (ت ١٥٧هـ)</h2><blockquote>«قال الوليد بن مسلم: كنا إذا جالسنا الأوزاعي فرأى فينا حدثًا، قال: يا غلام، قرأت القرآن؟ فإن قال: نعم، قال: اقرأ: {يوصيكم الله في أولادكم} وإن قال: لا، قال: اذهب، تعلم القرآن قبل أن تطلب العلم»</blockquote><p class="source"><a target="_blank" rel="noopener" href="https://shamela.ws/book/13012/88">الخطيب البغدادي، الجامع لأخلاق الراوي وآداب السامع، ج ١، ص ١٠٨، رقم ٨٠، ت. الطحان</a></p><p class="en" lang="en" dir="ltr">Al-Awzāʿī, reported by al-Walīd ibn Muslim: when he saw a youngster among them he would ask, “Boy, have you read the Qur'an?” If he said yes, he had him recite from it. If he said no: “Go and learn the Qur'an before you seek knowledge.”</p></section>
-  <section><h2>الخطيب البغدادي (ت ٤٦٣هـ)</h2><blockquote>«ينبغي للطالب أن يبدأ بحفظ كتاب الله عز وجل، إذ كان أجل العلوم وأولاها بالسبق والتقديم […] فإذا رزقه الله تعالى حفظ كتابه، فليحذر أن يشتغل عنه بالحديث، أو غيره من العلوم اشتغالًا يؤدي إلى نسيانه»</blockquote><p class="source"><a target="_blank" rel="noopener" href="https://shamela.ws/book/13012/84">الجامع لأخلاق الراوي وآداب السامع، ج ١، ص ١٠٦ و١٠٨، ت. الطحان</a></p><p class="en" lang="en" dir="ltr">Al-Khaṭīb al-Baghdādī: “The student should begin by memorizing the Book of Allah, for it is the greatest of the sciences and the most deserving to come first. […] Once Allah has granted him its memorization, let him beware of being so occupied with hadith or other sciences that he forgets it.”</p></section>
-  <section><h2>ابن عبد البر (ت ٤٦٣هـ)</h2><blockquote>«طلب العلم درجات ومناقل ورتب، لا ينبغي تعديها […] فأول العلم: حفظ كتاب الله جل وعز وتفهمه، وكل ما يعين على فهمه فواجب طلبه معه، ولا أقول: إن حفظه كله فرض، ولكن أقول: إن ذلك واجب لازم على من أحب أن يكون عالمًا»</blockquote><p class="source"><a target="_blank" rel="noopener" href="https://ar.wikisource.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9_%D8%A8%D9%8A%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D9%84%D9%85_%D9%88%D9%81%D8%B6%D9%84%D9%87/%D8%A8%D8%A7%D8%A8_%D8%B1%D8%AA%D8%A8_%D8%A7%D9%84%D8%B7%D9%84%D8%A8_%D9%88%D8%A7%D9%84%D9%86%D8%B5%D9%8A%D8%AD%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B0%D9%87%D8%A8">جامع بيان العلم وفضله، ج ٢، ص ٣٢١، ط. مؤسسة الريان ودار ابن حزم</a></p><p class="en" lang="en" dir="ltr">Ibn ʿAbd al-Barr: “Seeking knowledge has degrees, stages and ranks that should not be skipped. […] The first of knowledge is memorizing the Book of Allah and understanding it, and whatever helps in understanding it must be sought along with it. I do not say that memorizing all of it is an obligation, but I say it is necessary for whoever wishes to become a scholar.”</p></section>
-  <section><h2>ابن جماعة (ت ٧٣٣هـ)</h2><blockquote>«أن يبتدئ أولًا بكتاب الله العزيز فيتقنه حفظًا ويجتهد على إتقان تفسيره وسائر علومه، فإنه أصل العلوم وأمها وأهمها. ثم يحفظ من كل فن مختصرًا يجمع فيه بين طرفيه من الحديث وعلومه، والأصولين والنحو والتصريف، ولا يشتغل بذلك كله عن دراسة القرآن وتعهده»</blockquote><p class="source">تذكرة السامع والمتكلم في أدب العالم والمتعلم، الباب الثالث، الفصل الثالث، النوع الأول</p><p class="en" lang="en" dir="ltr">Ibn Jamāʿa: “He should begin first with the noble Book of Allah, mastering it by heart and striving to master its tafsīr and its other sciences, for it is the root of the sciences, their mother and the most important of them. Then he memorizes a short text from every discipline, covering it from end to end: hadith and its sciences, the two uṣūls, grammar and morphology. None of that should distract him from studying the Qur'an and keeping it fresh.”</p></section>
-  </div>
-  <p class="en note" lang="en" dir="ltr">The English translations are our own.</p>
+  <p class="source">الإمام النووي، المجموع شرح المهذب، ج ١، ص ٣٨</p>
+  <a class="more" href="/aqwal/">اقرأ المزيد</a>
 </main>
 </body>
 </html>
