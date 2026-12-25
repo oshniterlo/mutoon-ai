@@ -109,9 +109,19 @@ async function show(code) {
   fit();
 }
 
+// The list: Arabic, the visitor's own language (from their device), then languages.json's order, which is by number of speakers.
+const mine = (all) => {
+  for (const tag of navigator.languages || [navigator.language || '']) {
+    const base = tag.toLowerCase().split('-')[0];
+    const code = base === 'zh' || base === 'yue' ? (/hant|tw|hk|mo|yue/i.test(tag) && !/hans/i.test(tag) ? 'zh-Hant' : 'zh-Hans') : { nb: 'no', nn: 'no', tl: 'fil', iw: 'he', in: 'id', ji: 'yi' }[base] || base;
+    if (Object.hasOwn(all, code)) return code;
+  }
+};
 button.onclick = async () => {
   let all; try { all = await load(); } catch { return; }
-  if (!list.children.length) for (const [code, [name, english]] of Object.entries(all)) {
+  if (!list.children.length) for (const code of [...new Set(['ar', mine(all), ...Object.keys(all)])]) {
+    if (!all[code]) continue;
+    const [name, english] = all[code];
     const b = document.createElement('button'), own = document.createElement('span'), small = document.createElement('small');
     b.type = 'button'; b.dataset.code = code; own.lang = code; own.textContent = name; small.textContent = english === name ? '' : english;
     b.append(own, small); b.toggleAttribute('aria-current', code === current); list.append(b);
